@@ -1,3 +1,8 @@
+const go = new Go();
+WebAssembly.instantiateStreaming(fetch("main.wasm"), go.importObject).then((result) => {
+    go.run(result.instance);
+});
+
 const input = document.querySelector("input[type=file]");
 const imgContainer = document.querySelector(".images");
 
@@ -15,4 +20,6 @@ input.addEventListener("change", (e) => {
         imgItem.setAttribute("src", url);
         imgContainer.appendChild(imgItem);
     }
+
+    getMatrix("kerem");
 })
